@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Labbesni — Your Personal Style Advisor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Lab<span>bes</span>ni</div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="nav('home',this)">Home</button>
+    <button class="nav-btn" onclick="nav('quiz',this)">Find my outfit</button>
+    <button class="nav-btn" onclick="nav('styles',this)">Style guide</button>
+    <button class="nav-btn" onclick="nav('tips',this)">Tips</button>
+  </div>
+</nav>
+
+<div id="page-home" class="page active">
+  <div class="container">
+    <div class="hero">
+      <div class="hero-badge">✦ Smart outfit advisor</div>
+      <h1>What should<br /><em>you</em> wear today?</h1>
+      <p>Answer a few questions about your day, the weather, and your mood — and get a personalised outfit suggestion instantly.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="nav('quiz', document.querySelectorAll('.nav-btn')[1])">Find my outfit →</button>
+        <button class="btn btn-secondary" onclick="nav('styles', document.querySelectorAll('.nav-btn')[2])">Browse styles</button>
+      </div>
+    </div>
+
+    <span class="label">How it works</span>
+    <div class="factor-grid">
+      <div class="factor-card">
+        <span class="factor-icon">🌤</span>
+        <div class="factor-label">Weather</div>
+        <div class="factor-sub">Temperature & conditions</div>
+      </div>
+      <div class="factor-card">
+        <span class="factor-icon">📅</span>
+        <div class="factor-label">Occasion</div>
+        <div class="factor-sub">Work, casual, event…</div>
+      </div>
+      <div class="factor-card">
+        <span class="factor-icon">🎨</span>
+        <div class="factor-label">Your style</div>
+        <div class="factor-sub">Aesthetic & preferences</div>
+      </div>
+      <div class="factor-card">
+        <span class="factor-icon">😊</span>
+        <div class="factor-label">Mood</div>
+        <div class="factor-sub">How you feel today</div>
+      </div>
+      <div class="factor-card">
+        <span class="factor-icon">🎒</span>
+        <div class="factor-label">Wardrobe</div>
+        <div class="factor-sub">Items you already own</div>
+      </div>
+      <div class="factor-card">
+        <span class="factor-icon">✨</span>
+        <div class="factor-label">Result</div>
+        <div class="factor-sub">Your personalised look</div>
+      </div>
+    </div>
+
+    <div class="home-cta">
+      <h2>Ready to find your look?</h2>
+      <p>Takes less than a minute. No account needed.</p>
+      <button class="btn btn-primary" onclick="nav('quiz', document.querySelectorAll('.nav-btn')[1])">Get started →</button>
+    </div>
+  </div>
+</div>
+
+<div id="page-quiz" class="page">
+  <div class="container">
+    <h2>Find my outfit</h2>
+    <p style="margin-bottom:2rem;">Select your answers below, then hit <strong>Get suggestion</strong>.</p>
+
+    <div class="step-bar">
+      <div class="step active" id="s1"><div class="step-num">1</div><span>Weather</span></div>
+      <div class="step-line"></div>
+      <div class="step" id="s2"><div class="step-num">2</div><span>Occasion</span></div>
+      <div class="step-line"></div>
+      <div class="step" id="s3"><div class="step-num">3</div><span>Mood &amp; style</span></div>
+      <div class="step-line"></div>
+      <div class="step" id="s4"><div class="step-num">4</div><span>Result</span></div>
+    </div>
+
+    <div id="quiz-form">
+      <div class="quiz-block">
+        <span class="label">Step 1 — Weather</span>
+        <h3>What's the weather like today?</h3>
+        <div class="chip-row" id="group-weather">
+          <button class="chip" onclick="pick(this,'weather')">☀️ Hot (30°C+)</button>
+          <button class="chip" onclick="pick(this,'weather')">🌤 Warm (20–30°C)</button>
+          <button class="chip" onclick="pick(this,'weather')">🌥 Mild (10–20°C)</button>
+          <button class="chip" onclick="pick(this,'weather')">❄️ Cold (under 10°C)</button>
+          <button class="chip" onclick="pick(this,'weather')">🌧 Rainy</button>
+          <button class="chip" onclick="pick(this,'weather')">❄️ Snowy</button>
+        </div>
+      </div>
+      <hr class="quiz-divider" />
+      <div class="quiz-block">
+        <span class="label">Step 2 — Occasion</span>
+        <h3>Where are you going today?</h3>
+        <div class="chip-row" id="group-occasion">
+          <button class="chip" onclick="pick(this,'occasion')">💼 Work / office</button>
+          <button class="chip" onclick="pick(this,'occasion')">🎉 Party / event</button>
+          <button class="chip" onclick="pick(this,'occasion')">🛒 Casual / errands</button>
+          <button class="chip" onclick="pick(this,'occasion')">🏃 Sport / gym</button>
+          <button class="chip" onclick="pick(this,'occasion')">🍽 Date / dinner</button>
+          <button class="chip" onclick="pick(this,'occasion')">🏠 Staying home</button>
+          <button class="chip" onclick="pick(this,'occasion')">✈️ Travel</button>
+        </div>
+      </div>
+      <hr class="quiz-divider" />
+      <div class="quiz-block">
+        <span class="label">Step 3a — Mood</span>
+        <h3>How do you feel today?</h3>
+        <div class="chip-row" id="group-mood">
+          <button class="chip" onclick="pick(this,'mood')">💪 Confident</button>
+          <button class="chip" onclick="pick(this,'mood')">😌 Relaxed</button>
+          <button class="chip" onclick="pick(this,'mood')">🎭 Creative</button>
+          <button class="chip" onclick="pick(this,'mood')">🧘 Minimal</button>
+          <button class="chip" onclick="pick(this,'mood')">🌸 Feminine</button>
+          <button class="chip" onclick="pick(this,'mood')">🖤 Edgy</button>
+        </div>
+      </div>
+      <div class="quiz-block">
+        <span class="label">Step 3b — Style preference</span>
+        <h3>What's your aesthetic?</h3>
+        <div class="chip-row" id="group-style">
+          <button class="chip" onclick="pick(this,'style')">👔 Classic / smart</button>
+          <button class="chip" onclick="pick(this,'style')">🧢 Streetwear</button>
+          <button class="chip" onclick="pick(this,'style')">🌿 Minimalist</button>
+          <button class="chip" onclick="pick(this,'style')">🌸 Romantic</button>
+          <button class="chip" onclick="pick(this,'style')">🖤 Edgy / alt</button>
+          <button class="chip" onclick="pick(this,'style')">🌍 Boho</button>
+          <button class="chip" onclick="pick(this,'style')">⚡ Sporty</button>
+        </div>
+      </div>
+      <hr class="quiz-divider" />
+      <div class="quiz-block">
+        <span class="label">Step 4 — Colour mood</span>
+        <h3>Which palette speaks to you today?</h3>
+        <div class="chip-row" id="group-colour">
+          <button class="chip" onclick="pick(this,'colour')">🖤 Neutrals (black, white, grey)</button>
+          <button class="chip" onclick="pick(this,'colour')">🌊 Cool tones (blues, greens)</button>
+          <button class="chip" onclick="pick(this,'colour')">🌸 Warm tones (pinks, reds)</button>
+          <button class="chip" onclick="pick(this,'colour')">☀️ Earth tones (beige, camel)</button>
+          <button class="chip" onclick="pick(this,'colour')">🎨 Bold / bright colours</button>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="showResult()">Get my suggestion →</button>
+        <button class="btn btn-secondary" onclick="resetQuiz()">Reset</button>
+      </div>
+    </div>
+
+    <div id="quiz-result" style="display:none;">
+      <div id="result-content"></div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="resetQuiz()">← Try again</button>
+        <button class="btn btn-primary" onclick="nav('tips', document.querySelectorAll('.nav-btn')[3])">See styling tips →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-styles" class="page">
+  <div class="container">
+    <h2>Style guide</h2>
+    <p style="margin-bottom:1rem;">Explore different aesthetics. Click to save your favourites.</p>
+    <div class="season-strip">
+      <div class="season-chip active-s" onclick="filterSeason(this,'all')">All seasons</div>
+      <div class="season-chip" onclick="filterSeason(this,'spring')">🌸 Spring</div>
+      <div class="season-chip" onclick="filterSeason(this,'summer')">☀️ Summer</div>
+      <div class="season-chip" onclick="filterSeason(this,'autumn')">🍂 Autumn</div>
+      <div class="season-chip" onclick="filterSeason(this,'winter')">❄️ Winter</div>
+    </div>
+
+    <div id="style-list">
+        <div class="style-card" onclick="toggleStyle(this)" data-season="all">
+          <div class="style-icon">👔</div>
+          <div class="style-body">
+            <h3>Classic / smart</h3>
+            <p>Timeless, polished looks that never go out of fashion.</p>
+            <div class="tag-row">
+              <span class="tag">Blazer</span><span class="tag">Trousers</span><span class="tag">Oxford shoes</span>
+            </div>
+          </div>
+        </div>
+        </div>
+
+    <div class="style-cta">
+      <button class="btn btn-primary" onclick="nav('quiz', document.querySelectorAll('.nav-btn')[1])">Use my style in the quiz →</button>
+    </div>
+  </div>
+</div>
+
+<div id="page-tips" class="page">
+  <div class="container">
+    <h2>Outfit tips</h2>
+    <div class="tip-card">
+      <div class="tip-number">01</div>
+      <div>
+        <div class="tip-tag">Colour</div>
+        <h3>The 3-colour rule</h3>
+        <p>Limit your outfit to 3 colours max.</p>
+      </div>
+    </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
